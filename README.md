@@ -8,6 +8,8 @@ A modern C++ library that implements Rust-like functionality, providing similar 
 - `Result<T, E>`: Error handling type similar to Rust's Result
 - `String`: A string type with Rust-like functionality
 - `Vec<T>`: A dynamic array implementation similar to Rust's Vec
+- `Int`: `int`
+- `Long`: `long long`
 
 ## Requirements
 
@@ -36,4 +38,4 @@ using namespace rustcpp;
 
 ## License
 
-MIT License
+MIT License and BSL License (for tests)
