@@ -6,10 +6,10 @@ A modern C++ library that implements Rust-like functionality, providing similar 
 
 - `Option<T>`: Similar to Rust's Option type for handling nullable values
 - `Result<T, E>`: Error handling type similar to Rust's Result
-- `String`: A string type with Rust-like functionality
+- `String`: A string type with Rust-like functionality and string literal support (`"text"_s`)
 - `Vec<T>`: A dynamic array implementation similar to Rust's Vec
-- `Int`: `int`
-- `Long`: `long long`
+- `Int`: Safe integer type with overflow checking
+- `Long`: Safe long long type with overflow checking
 
 ## Requirements
 
@@ -32,8 +32,22 @@ Include the necessary headers (adjust paths according to your project structure)
 #include "include/rustcpp/result.hpp"
 #include "include/rustcpp/string.hpp"
 #include "include/rustcpp/vec.hpp"
+#include "include/rustcpp/types.hpp"
 
 using namespace rustcpp;
+
+// Example usage:
+String str = "Hello"_s;  // Using string literal
+str += " World"_s;       // String concatenation
+
+Int safe_int = 42;       // Safe integer type
+i64 value = safe_int;    // Implicit conversion
+
+try {
+    Int result = Int::from(std::numeric_limits<i64>::max());  // Will throw on overflow
+} catch (const NumericOverflowError& e) {
+    // Handle overflow
+}
 ```
 
 ## License

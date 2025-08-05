@@ -11,6 +11,34 @@ public:
     String() = default;
     String(const char* s) : data_(s) {}
     String(std::string s) : data_(std::move(s)) {}
+    String(const String& other) = default;
+    String(String&& other) noexcept = default;
+    
+    // Assignment operators
+    String& operator=(const String& other) = default;
+    String& operator=(String&& other) noexcept = default;
+    String& operator=(const char* s) { data_ = s; return *this; }
+    String& operator=(const std::string& s) { data_ = s; return *this; }
+    
+    // Implicit conversion to std::string
+    operator const std::string&() const & noexcept { return data_; }
+    
+    // String concatenation
+    String operator+(const String& other) const { 
+        return String(data_ + other.data_); 
+    }
+    String& operator+=(const String& other) { 
+        data_ += other.data_; 
+        return *this; 
+    }
+    
+    // Comparison operators
+    bool operator==(const String& other) const { return data_ == other.data_; }
+    bool operator!=(const String& other) const { return data_ != other.data_; }
+    bool operator<(const String& other) const { return data_ < other.data_; }
+    bool operator<=(const String& other) const { return data_ <= other.data_; }
+    bool operator>(const String& other) const { return data_ > other.data_; }
+    bool operator>=(const String& other) const { return data_ >= other.data_; }
     
     // Methods
     bool is_empty() const noexcept {
@@ -45,4 +73,12 @@ private:
     std::string data_;
 };
 
+// String literal operator
+inline String operator""_s(const char* str, size_t) {
+    return String(str);
+}
+
 } // namespace rustcpp
+
+// Allow use of the _s literal without namespace
+using rustcpp::operator""_s;

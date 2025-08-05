@@ -39,17 +39,44 @@ TEST_CASE("Result tests", "[result]") {
 }
 
 TEST_CASE("String tests", "[string]") {
-    rustcpp::String s("hello");
-    REQUIRE_FALSE(s.is_empty());
-    REQUIRE(s.len() == 5);
+    SECTION("Basic string operations") {
+        // Using string literal operator
+        auto s = "hello"_s;
+        REQUIRE_FALSE(s.is_empty());
+        REQUIRE(s.len() == 5);
+        
+        // String concatenation
+        s += " world"_s;
+        REQUIRE(s.len() == 11);
+        REQUIRE(s.as_str() == "hello world");
+        
+        // Direct string comparison
+        REQUIRE(s == "hello world"_s);
+    }
     
-    s.push_str(" world");
-    REQUIRE(s.len() == 11);
-    REQUIRE(s.as_str() == "hello world");
+    SECTION("String operations and conversions") {
+        rustcpp::String s1 = "Hello"_s;
+        rustcpp::String s2 = " World"_s;
+        
+        // Operator +
+        auto s3 = s1 + s2;
+        REQUIRE(s3 == "Hello World"_s);
+        
+        // Implicit conversion to std::string
+        std::string std_str = s3;
+        REQUIRE(std_str == "Hello World");
+        
+        // Assignment from literal
+        s1 = "Changed";
+        REQUIRE(s1 == "Changed"_s);
+    }
     
-    auto split_result = s.split_once(' ');
-    REQUIRE(split_result.is_ok());
-    REQUIRE(split_result.unwrap().as_str() == "hello");
+    SECTION("Split operation") {
+        rustcpp::String text = "hello world"_s;
+        auto split_result = text.split_once(' ');
+        REQUIRE(split_result.is_ok());
+        REQUIRE(split_result.unwrap() == "hello"_s);
+    }
 }
 
 TEST_CASE("Vec tests", "[vec]") {
