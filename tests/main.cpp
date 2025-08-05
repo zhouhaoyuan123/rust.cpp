@@ -4,6 +4,7 @@
 #include "../include/rustcpp/result.hpp"
 #include "../include/rustcpp/string.hpp"
 #include "../include/rustcpp/vec.hpp"
+#include "../include/rustcpp/types.hpp"
 
 TEST_CASE("Option tests", "[option]") {
     SECTION("Option::Some") {
